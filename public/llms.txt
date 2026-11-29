@@ -1,24 +1,54 @@
 # NeuraScaleX
 
-> Governed Digital Twin + Intelligence for UK specialist clinicians. NeuraScaleX builds an Ask Page that answers patient questions 24/7 from clinician-approved content only — educational and signposting, never diagnostic — plus Intelligence showing what patients need and what to do next.
+> NeuraScaleX builds the Ask Page, Ask Assistant and Ask Intelligence for UK private consultants, clinics and clinician-educators, so their expertise is found in Google AI Overviews and ChatGPT, patients get approved answers 24/7, and interest becomes consultation enquiries.
 
-## Key pages
-- [Home](https://www.neurascalex.com/): Ask Dr You — patient questions answered in your voice
-- [Platform](https://www.neurascalex.com/platform): how the Ask Page and Ask Intelligence work
-- [Specialist Hub](https://www.neurascalex.com/specialist-hub): live Ask Pages from UK specialist clinicians
-- [About](https://www.neurascalex.com/about): founding team and principles
-- [Book a demo](https://www.neurascalex.com/demo): thirty minutes with the founder
-- [Founding cohort](https://www.neurascalex.com/free-trial): join the founding 20 UK specialist clinicians
-- [Contact](https://www.neurascalex.com/contact): get in touch
-- [Privacy Policy](https://www.neurascalex.com/privacy-policy): privacy and cookie policy
-- [Terms of Service](https://www.neurascalex.com/terms-of-service): terms of use
+## Key facts
+- Company: NeuraScaleX Ltd (UK). Website: https://www.neurascalex.com. Contact: info@neurascalex.com
+- Founder & CEO: Shyam Pitla. Chief Medical Officer: Prof Dr Deepak Ravindran, consultant in pain medicine and author of The Pain-Free Mindset.
+- Products: Ask Page (an AI-search-ready page for a clinician), Ask Assistant (answers patients 24/7 only from clinician-approved material, and guides them to the right next step), Ask Intelligence (reports on what patients ask, where they come from and what they click).
+- Packages: Ask Assistant; Ask Assistant + Ask Page (recommended, includes a monthly Ask Intelligence report, recommendations and a founder strategy review); Ask + Growth Partner (a dedicated growth partner and account success manager aligning every channel to one business objective). Fixed monthly plans are confirmed on a 20-minute walkthrough.
+- Process: a private Ask Page and Ask Assistant preview within 48 hours of sharing a website; 20-minute walkthrough; live in 5 working days after content approval and access.
+- Governance: educational and non-clinical; no diagnosis or prescribing; urgent-care signposting to NHS 111 and 999; every response reviewable in Glass Box; professional registration checked before launch.
+- Serves: UK private specialists including pain medicine, psychiatry, cardiology, dermatology, fertility, cosmetic and reconstructive surgery, cosmetic dentistry, longevity and functional medicine, and women’s health, plus clinician authors, educators and course creators.
+
+## Proof (AskDeepak, Prof Dr Deepak Ravindran, Berkshire Pain Clinic)
+- 363 patient conversations and 77 leads on his first deployment.
+- 3× Ask Page views in a 30-day Pain Awareness Month campaign, September 2026 (93 → 306 views; 51 → 169 active users).
+- 1 in 4 early Ask Page conversations showed discovery-call booking intent.
+- Other live examples: Ask Dr Abrar (psychiatry, FND and MRCPsych CASC education) and Ask Cathy (women’s health programmes; 4 in 10 conversations asked about enrolment).
+
+## Pages
+- [NeuraScaleX](https://www.neurascalex.com/): Be found in Google AI and ChatGPT, answer patients 24/7 from approved material and turn after-hours interest into consultations. See your own Ask Page in 48 hours.
+- [Case Studies: Ask Pages for UK Clinicians](https://www.neurascalex.com/case-studies/): See AskDeepak, Ask Dr Abrar and Ask Cathy live: governed AI Ask Pages for UK specialists, with dated results from AI search and patient conversations.
+- [AskDeepak Case Study: Pain Medicine](https://www.neurascalex.com/case-study-deepak/): How we built AskDeepak for Prof Dr Deepak Ravindran’s pain practice: 363 patient conversations, 77 leads and 3× traffic.
+- [Ask Dr Abrar Case Study: Psychiatry, FND & CASC](https://www.neurascalex.com/case-study-abrar/): How Dr Abrar Hussain uses one governed Ask Page for private psychiatry patients, FND education and MRCPsych CASC course enquiries.
+- [Ask Cathy Case Study: Women’s Health Programmes](https://www.neurascalex.com/case-study-cathy/): How Dr Catherine Sampa Muyeba’s Ask Cathy helps her REAPing Women community explore programmes, with 4 in 10 conversations asking about enrolment.
+- [How It Works: See Your Ask Page, Live in 5 Days](https://www.neurascalex.com/how-it-works/): Share your website, see your own Ask Page in 48 hours, approve it on a 20-minute walkthrough and go live in 5 working days, then improve monthly.
+- [Packages: Ask Assistant, Ask Page & Growth Partner](https://www.neurascalex.com/packages/): Three NeuraScaleX packages for UK private clinicians: Ask Assistant, Ask Assistant + Ask Page, and Ask + Growth Partner. Start by seeing your own Ask Page.
+- [Apply for Ask + Growth Partner](https://www.neurascalex.com/growth-partner/): A dedicated growth partner for established UK practices: bottom-line review, fixed technical foundations and every channel aligned to one business objective.
+- [See Your Own Ask Page in 48 Hours](https://www.neurascalex.com/free-preview/): Share your website and get a private preview of your own Ask Page and Ask Assistant within 48 hours. No card, no commitment. For UK private clinicians.
+- [Clinical Governance & AI Safety Boundaries](https://www.neurascalex.com/governance/): How NeuraScaleX keeps every Ask Assistant safe: approved sources only, no diagnosis or prescribing, urgent-care signposting and Glass Box review.
+- [Ask Page: Be Found in Google AI Overviews & ChatGPT](https://www.neurascalex.com/ask-page/): A branded Ask Page for UK clinicians, built so Google AI Overviews and ChatGPT can read and cite your expertise.
+- [Ask Assistant: Your Knowledge, Available 24/7](https://www.neurascalex.com/ask-assistant/): Ask Assistant answers patients 24/7 from your approved material and routes them to your booking link, secretary, programme or course.
+- [Ask Intelligence: Patient Question Insights for Clinicians](https://www.neurascalex.com/ask-intelligence/): See what patients ask, where they come from and what they click, with monthly recommendations on what to improve next. Part of every NeuraScaleX package.
+- [NeuraScaleX FAQs: AI Search, Safety, Cost & Launch](https://www.neurascalex.com/faq/): Answers on how NeuraScaleX helps clinicians appear in Google AI Overviews and ChatGPT, clinical safety, cost, launch time and working with your agency.
+- [About NeuraScaleX: Governed AI for UK Clinicians](https://www.neurascalex.com/about/): NeuraScaleX Ltd builds the Ask Page, Ask Assistant and Ask Intelligence for UK private clinicians. Founded by Shyam Pitla; clinical governance led by Prof Dr Deepak Ravindran.
+- [Book a 20-Minute Walkthrough](https://www.neurascalex.com/book-a-call/): Book a 20-minute NeuraScaleX walkthrough: review your Ask Page, agree boundaries and choose the package that fits your practice.
+- [Privacy & Cookie Policy](https://www.neurascalex.com/privacy-policy/): How NeuraScaleX Ltd collects, uses and protects personal data under UK GDPR, the cookies this website uses and how to change your choices.
+- [Terms of Service](https://www.neurascalex.com/terms-of-service/): The terms for using NeuraScaleX: non-clinical by design, intellectual property, limitation of liability and governing law (England and Wales).
+
+## Official profiles
+- LinkedIn: https://www.linkedin.com/company/neurascalex/
+- Instagram: https://www.instagram.com/neura.scalex/
+- X: https://x.com/neurascalex
+- Privacy & Cookie Policy: https://www.neurascalex.com/privacy-policy/
+- Terms of Service: https://www.neurascalex.com/terms-of-service/
 
 ## Live Ask Pages
-- [Ask Deepak](https://askdeepak.neurascalex.com/): Prof. Deepak Ravindran, Pain Medicine
-- [Ask Dr Abrar](https://askabrar.neurascalex.com/): Dr Abrar Hussain, Consultant Psychiatrist
-- [Ask Dr Cathy](https://askcathy.neurascalex.com/): Dr Catherine Sampa Muyeba, Consultant Psychiatrist
+- [AskDeepak](https://askdeepak.neurascalex.com/)
+- [Ask Dr Abrar](https://askabrar.neurascalex.com/)
+- [Ask Cathy](https://askcathy.neurascalex.com/)
 
 ## Notes
-- Ask Pages answer only from clinician-approved sources. They do not diagnose, prescribe, or give personalised clinical advice.
-- Built for UK private specialist practice. UK-hosted and GDPR-aligned.
-- Contact: info@neurascalex.com
+- Clinical information provided by Ask Assistants is educational, not individual diagnosis or treatment advice.
+- Search and AI visibility are decided by each platform and cannot be guaranteed.
