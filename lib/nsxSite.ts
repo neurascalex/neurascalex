@@ -47,20 +47,41 @@ function onThankYou() {
   return !!document.querySelector('[data-conversion="lead"]');
 }
 
+interface MetaPixel {
+  (...args: unknown[]): void;
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push: MetaPixel;
+  loaded: boolean;
+  version: string;
+}
+
+interface LinkedInTag {
+  (action: string, payload: unknown): void;
+  q: unknown[][];
+}
+
 function loadAds() {
   if (adsLoaded || !PROD_HOSTS.includes(location.hostname)) return;
   adsLoaded = true;
-  const w = window as Window & Record<string, any>;
+  const w = window as Window & {
+    fbq?: MetaPixel;
+    _fbq?: MetaPixel;
+    _linkedin_partner_id?: string;
+    _linkedin_data_partner_ids?: string[];
+    lintrk?: LinkedInTag;
+  };
   if (/^\d{6,20}$/.test(nsxConfig.metaPixelId)) {
-    const fbq: any = (...args: unknown[]) => {
-      if (fbq.callMethod) fbq.callMethod.apply(fbq, args);
-      else fbq.queue.push(args);
+    const queue: unknown[][] = [];
+    const fbq: MetaPixel = (...args: unknown[]) => {
+      if (fbq.callMethod) fbq.callMethod(...args);
+      else queue.push(args);
     };
-    if (!w._fbq) w._fbq = fbq;
-    fbq.push = fbq;
+    fbq.queue = queue;
     fbq.loaded = true;
     fbq.version = '2.0';
-    fbq.queue = [];
+    fbq.push = fbq;
+    if (!w._fbq) w._fbq = fbq;
     w.fbq = fbq;
     const script = document.createElement('script');
     script.async = true;
@@ -75,17 +96,18 @@ function loadAds() {
     w._linkedin_data_partner_ids = w._linkedin_data_partner_ids || [];
     w._linkedin_data_partner_ids.push(nsxConfig.linkedinPartnerId);
     if (!w.lintrk) {
-      const lintrk: any = (a: string, b: unknown) => {
-        lintrk.q.push([a, b]);
+      const queue: unknown[][] = [];
+      const lintrk: LinkedInTag = (action, payload) => {
+        queue.push([action, payload]);
       };
-      lintrk.q = [];
+      lintrk.q = queue;
       w.lintrk = lintrk;
     }
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://snap.licdn.com/li.lms-analytics/insight.min.js';
     document.head.append(script);
-    if (onThankYou() && /^\d{3,20}$/.test(nsxConfig.linkedinConversionId)) {
+    if (onThankYou() && /^\d{3,20}$/.test(nsxConfig.linkedinConversionId) && w.lintrk) {
       w.lintrk('track', { conversion_id: Number(nsxConfig.linkedinConversionId) });
     }
   }
