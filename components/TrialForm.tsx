@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { trackEvent } from '../lib/nsxSite';
 import { requestTrial } from '../services/trialService';
 import type { TrialRequest } from '../services/trialService';
@@ -53,6 +54,7 @@ const Req = () => (
 const Optional = () => <span className="small">(optional)</span>;
 
 const TrialForm = () => {
+  const navigate = useNavigate();
   const formRef = useRef<HTMLFormElement>(null);
   const [step, setStep] = useState(1);
   const [values, setValues] = useState<TrialRequest>(INITIAL);
@@ -107,7 +109,7 @@ const TrialForm = () => {
     if (sending || !stepIsValid()) return;
     // Hidden honeypot filled in: pretend it worked and send nothing.
     if (honeypot.trim()) {
-      location.assign('/thank-you/');
+      navigate('/thank-you/');
       return;
     }
     setSending(true);
@@ -117,7 +119,7 @@ const TrialForm = () => {
       trackEvent(
         'generate_lead',
         { form_type: 'trial', speciality: sent.speciality, goal: sent.primaryGoal },
-        () => location.assign('/thank-you/'),
+        () => navigate('/thank-you/'),
       );
     } catch {
       setSending(false);

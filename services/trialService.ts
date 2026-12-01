@@ -54,7 +54,11 @@ export async function requestTrial(values: TrialRequest): Promise<TrialRequest> 
       body: JSON.stringify(body),
       signal: ctrl.signal,
     });
-    if (!response.ok) throw new Error(`Request failed (${response.status})`);
+    if (!response.ok) {
+      console.error(`[trial] RequestTrial failed: HTTP ${response.status}`);
+      throw new Error(`Request failed (${response.status})`);
+    }
+    console.info(`[trial] RequestTrial accepted: HTTP ${response.status}`);
     return body;
   } finally {
     clearTimeout(timer);
