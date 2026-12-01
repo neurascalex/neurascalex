@@ -1,6 +1,8 @@
 /** Public site settings. Never put secrets in this file. */
 export const nsxConfig = {
   leadEndpoint: '/api/lead.php',
+  /** .NET API used by the "See your own Ask Page in 48 hours" form (same endpoint as the old free trial form). */
+  trialEndpoint: 'https://neurax-net-f2cwbugzh4gqd8hg.uksouth-01.azurewebsites.net/Registration_NoKey/RequestTrial',
   googleSignInUrl: '',
   ga4Id: 'G-V7GMF8EL8J',
   bookingUrl:

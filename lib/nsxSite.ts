@@ -17,7 +17,27 @@ function track(name: string, params: Record<string, string> = {}) {
   if (gaLoaded && typeof gtag === 'function') gtag('event', name, params);
 }
 
-function httpsUrl(value: string) {
+/** Send a GA4 event (only after analytics consent). `onDone` always runs, even without consent or if GA is slow. */
+export function trackEvent(name: string, params: Record<string, string> = {}, onDone?: () => void) {
+  const gtag = (window as Window & { gtag?: Gtag }).gtag;
+  if (!onDone) {
+    track(name, params);
+    return;
+  }
+  let done = false;
+  const finish = () => {
+    if (!done) {
+      done = true;
+      onDone();
+    }
+  };
+  if (gaLoaded && typeof gtag === 'function') {
+    gtag('event', name, { ...params, event_callback: finish });
+    setTimeout(finish, 900);
+  } else finish();
+}
+
+export function httpsUrl(value: string) {
   if (!value) return null;
   try {
     const url = new URL(value, location.origin);
@@ -516,7 +536,8 @@ export function bindSite(root: HTMLElement, onNavigate: (href: string) => void) 
       const lines = Object.entries(data)
         .filter(([key, value]) => value && !['company_website', 'elapsed_ms', 'request_id'].includes(key))
         .map(([key, value]) => `${key.replace(/_/g, ' ')}: ${value}`);
-      const href = `mailto:info@neurascalex.com?subject=${encodeURIComponent(`${subject} — ${data.full_name || ''}`)}&body=${encodeURIComponent(`${subject}\n\n${lines.join('\n')}`)}`;
+      const who = data.full_name;
+      const href = `mailto:info@neurascalex.com?subject=${encodeURIComponent(`${subject} — ${who}`)}&body=${encodeURIComponent(`${subject}\n\n${lines.join('\n')}`)}`;
       result.hidden = false;
       result.className = 'form-result result';
       result.innerHTML = `<p><strong>${reason}</strong> Your details are still in the form. Send them to us by email instead and we'll reply within one working day.</p><div class="actions"><a class="btn" href="${href}">Email my request</a><button type="button" class="btn secondary" data-retry>Try again</button></div>`;

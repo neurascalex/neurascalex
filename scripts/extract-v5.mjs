@@ -48,6 +48,10 @@ function rewrite(html, urlPath) {
   });
 }
 
+/* The "See your own Ask Page in 48 hours" form is a React component (components/TrialForm.tsx);
+   the page keeps an empty slot that V5Site mounts it into. */
+const trialSlot = '<div data-react-slot="trial-form"></div>';
+
 const pages = {};
 for (const file of walk(upload)) {
   const html = fs.readFileSync(file.full, 'utf8');
@@ -56,12 +60,18 @@ for (const file of walk(upload)) {
   if (/http-equiv="refresh"/i.test(html)) continue;
   const body = html.match(/<body[^>]*>([\s\S]*)<\/body>/i);
   if (!body) continue;
+  let bodyHtml = body[1];
+  if (key === '/free-preview/') {
+    const swapped = bodyHtml.replace(/<form data-lead-form="preview"[\s\S]*?<\/form>/, () => trialSlot);
+    if (swapped === bodyHtml) throw new Error('free-preview form not found; trial form slot was not applied');
+    bodyHtml = swapped;
+  }
   const title = decode((html.match(/<title>([^<]*)<\/title>/i) || [])[1] || 'NeuraScaleX');
   pages[key] = {
     title,
     description: meta(html, 'description'),
     robots: meta(html, 'robots') || 'index,follow',
-    html: rewrite(body[1], key === '/' ? '/' : key),
+    html: rewrite(bodyHtml, key === '/' ? '/' : key),
   };
 }
 

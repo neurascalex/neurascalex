@@ -1,9 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import type { V5Page } from '../content/pages.generated';
 import { REDIRECTS, normalizePath } from '../lib/nsxConfig';
 import { bindSite } from '../lib/nsxSite';
 import { useSEO } from './SEO';
+import TrialForm from './TrialForm';
 
 const SITE = 'https://www.neurascalex.com';
 const OG_IMAGE = `${SITE}/assets/og-home.jpg`;
@@ -22,6 +24,7 @@ const V5Site = () => {
   const redirect = REDIRECTS[normalizePath(location.pathname)];
   const [pageKey, setPageKey] = useState<string | null>(null);
   const [page, setPage] = useState<V5Page | null>(null);
+  const [trialSlot, setTrialSlot] = useState<HTMLElement | null>(null);
   const canonicalPath = pageKey || '/404/';
 
   useEffect(() => {
@@ -48,6 +51,14 @@ const V5Site = () => {
     ogImage: OG_IMAGE,
   });
 
+  // Keep the object identity stable: React 19 rewrites innerHTML whenever it changes, which would wipe the mounted React components below.
+  const html = useMemo(() => (page ? { __html: page.html } : undefined), [page]);
+
+  // React components embedded in the static page HTML mount into `[data-react-slot]` placeholders.
+  useLayoutEffect(() => {
+    setTrialSlot(page ? rootRef.current?.querySelector<HTMLElement>('[data-react-slot="trial-form"]') ?? null : null);
+  }, [page]);
+
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !page || redirect) return;
@@ -60,7 +71,12 @@ const V5Site = () => {
 
   if (!page) return null;
 
-  return <div ref={rootRef} dangerouslySetInnerHTML={{ __html: page.html }} />;
+  return (
+    <>
+      <div ref={rootRef} dangerouslySetInnerHTML={html} />
+      {trialSlot && createPortal(<TrialForm />, trialSlot)}
+    </>
+  );
 };
 
 export default V5Site;
